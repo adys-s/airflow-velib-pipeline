@@ -1,0 +1,16 @@
+services:
+  airflow:
+    image: apache/airflow:2.7.3   # Version d’Airflow utilisée
+    container_name: airflow_demo
+
+    ports:
+      - "8080:8080"               # Accès à l’interface web
+
+    volumes:
+      - ./dags:/opt/airflow/dags  # Dossier des DAG
+      - ./data:/opt/airflow/data  # Dossier pour la base SQLite
+
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"  # Désactive les exemples
+
+    command: standalone           # Lance webserver + scheduler
